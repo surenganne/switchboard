@@ -5,6 +5,7 @@ Notable changes in each release. Full notes: [Releases](https://github.com/suren
 ## Unreleased
 
 - Docs: the README says `/switchboard:gaps` pairs well with [find-skills](https://github.com/vercel-labs/skills/tree/main/skills/find-skills), which Switchboard never runs itself
+- Docs: a Troubleshooting section in the README for a missing or old `python3`, updates that aren't picked up, and turning off `primary` mode ([#31](https://github.com/surenganne/switchboard/issues/31))
 
 ## [0.10.1](https://github.com/surenganne/switchboard/releases/tag/v0.10.1) - 2026-11-28
 

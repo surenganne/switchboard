@@ -49,7 +49,8 @@ Several installed skills fit this. Which one?
 
 - [Install](#install) · [First run](#first-run) · [How it works](#how-it-works) · [Commands](#commands)
 - [What you'll see](#what-youll-see) · [Privacy](#privacy) · [Reference](docs/reference.md)
-- [Limits](#limits) · [Update](#update) · [Uninstall](#uninstall) · [Development](#development)
+- [Limits](#limits) · [Update](#update) · [Uninstall](#uninstall) · [Troubleshooting](#troubleshooting)
+- [Development](#development)
 
 ## Install
 
@@ -168,6 +169,14 @@ the same two commands.
 claude plugin uninstall switchboard@switchboard
 rm -rf ~/.switchboard
 ```
+
+## Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| `python3: command not found` or version older than 3.9 | Install/update Python 3.9+ and ensure `python3` is on your `PATH`. |
+| Updated Switchboard but changes aren't picked up | Run both [Update](#update) commands, then restart Claude Code. A release is only picked up when it bumps `version` in `.claude-plugin/plugin.json`; from a local checkout, bump it there and in `switchboard/mcp_server.py`. |
+| Want to turn off `primary` mode | Set `"enforce"` in `~/.switchboard/settings.json` to `"skills"` (the default) or `"off"`. See [the `enforce` setting](docs/reference.md#the-enforce-setting). |
 
 ## Development
 
