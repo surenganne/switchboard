@@ -47,7 +47,7 @@ def parse(block):
 
 def read(path: Path) -> dict | None:
     try:
-        text = path.read_text(encoding="utf-8", errors="replace")
+        text = path.read_text(encoding="utf-8-sig", errors="replace")  # -sig: Windows editors prepend a BOM
     except OSError:
         return None
     m = re.match(r"^---\s*\n(.*?)\n---\s*(\n|$)", text, re.S)
