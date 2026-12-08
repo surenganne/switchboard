@@ -17,7 +17,7 @@ class ReadFrontmatterTests(unittest.TestCase):
     def test_plain_crlf_and_eof(self):
         want = {"name": "a", "description": "d"}
         self.assertEqual(self.read(f"---\n{BODY}---\nbody".encode()), want)
-        self.assertEqual(self.read(f"---\r\n{BODY}---\r\nbody".replace("\n", "\r\n").encode()), want)
+        self.assertEqual(self.read(f"---\n{BODY}---\nbody".replace("\n", "\r\n").encode()), want)
         self.assertEqual(self.read(f"---\n{BODY}---".encode()), want)
 
     def test_utf8_bom_is_ignored(self):
